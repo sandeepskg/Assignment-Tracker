@@ -26,6 +26,9 @@ npm run dev
 
 Open `http://localhost:5173`.
 Set `VITE_API_URL` in the frontend `.env` to the backend's public URL when deploying separately.
+For Vercel, configure `VITE_API_URL` in the frontend project's environment variables and redeploy.
+Configure the backend's `FRONTEND_URL` as a comma-separated list of allowed origins, and set
+`MONGODB_URI` in the backend project's environment variables before redeploying.
 
 ## Features
 
