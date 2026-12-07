@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "";
+
 const emptyForm = {
   title: "",
   subject: "",
@@ -19,7 +21,7 @@ export default function App() {
   const loadAssignments = async () => {
     try {
       setLoading(true);
-      const response = await fetch("/api/assignments");
+      const response = await fetch(`${API_URL}/api/assignments`);
       if (!response.ok) throw new Error("Could not load assignments");
       setAssignments(await response.json());
       setError("");
@@ -48,7 +50,9 @@ export default function App() {
     event.preventDefault();
     try {
       const response = await fetch(
-        editingId ? `/api/assignments/${editingId}` : "/api/assignments",
+        editingId
+          ? `${API_URL}/api/assignments/${editingId}`
+          : `${API_URL}/api/assignments`,
         {
           method: editingId ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
@@ -80,7 +84,7 @@ export default function App() {
   const deleteAssignment = async (id) => {
     if (!window.confirm("Delete this assignment?")) return;
     try {
-      const response = await fetch(`/api/assignments/${id}`, { method: "DELETE" });
+      const response = await fetch(`${API_URL}/api/assignments/${id}`, { method: "DELETE" });
       if (!response.ok) throw new Error("Could not delete assignment");
       await loadAssignments();
     } catch (requestError) {
@@ -90,7 +94,7 @@ export default function App() {
 
   const toggleStatus = async (assignment) => {
     try {
-      const response = await fetch(`/api/assignments/${assignment._id}/status`, {
+      const response = await fetch(`${API_URL}/api/assignments/${assignment._id}/status`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

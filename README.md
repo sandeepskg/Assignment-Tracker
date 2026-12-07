@@ -14,6 +14,7 @@ npm run dev
 
 The API runs at `http://localhost:5000`. Configure MongoDB with `MONGODB_URI` or copy `.env.example` to `.env`.
 If MongoDB is unavailable, the API automatically uses temporary in-memory storage.
+Set `FRONTEND_URL` to the frontend's origin to configure API CORS.
 
 ### Frontend
 
@@ -24,6 +25,7 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+Set `VITE_API_URL` in the frontend `.env` to the backend's public URL when deploying separately.
 
 ## Features
 
